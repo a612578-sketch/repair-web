@@ -456,8 +456,10 @@ export default function App() {
       console.error('Google login error:', err);
       if (err.code === 'auth/popup-closed-by-user') {
         setAuthError('已取消 Google 登入');
+      } else if (err.code === 'auth/popup-blocked') {
+        setAuthError('瀏覽器阻擋了 Google 登入彈出視窗，請允許彈出視窗後再試一次');
       } else {
-        setAuthError('Google 登入失敗，請確認 Firebase 後台已啟用 Google 登入，並已加入網站網域');
+        setAuthError(`Google 登入失敗 (${err.code || 'unknown'})：${err.message || ''}`);
       }
     } finally {
       setAuthLoading(false);
