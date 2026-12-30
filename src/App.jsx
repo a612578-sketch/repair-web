@@ -1023,7 +1023,7 @@ export default function App() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="搜尋戶別、缺失說明、狀態內容或編輯工務..."
-                className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800 focus:bg-white transition"
+                className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800 focus:bg-white transition"
               />
             </div>
 
@@ -1222,7 +1222,7 @@ export default function App() {
                                         type="text"
                                         value={editingLog.text}
                                         onChange={(e) => setEditingLog({ ...editingLog, text: e.target.value })}
-                                        className="flex-1 px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800"
+                                        className="flex-1 px-3 py-1.5 text-sm bg-white text-slate-900 placeholder:text-slate-400 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800"
                                         autoFocus
                                       />
                                       <div className="flex items-center gap-1.5">
@@ -1278,7 +1278,7 @@ export default function App() {
                               }
                             }}
                             placeholder={`輸入新的狀態說明（送出後將自動標記：${userProfile?.displayName || '訪客工務'}）...`}
-                            className="flex-1 px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800"
+                            className="flex-1 px-3.5 py-2 text-sm bg-white text-slate-900 placeholder:text-slate-400 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800"
                           />
                           <button
                             onClick={() => handleAddStatusLog(item)}
@@ -1348,7 +1348,7 @@ export default function App() {
                     value={authForm.name}
                     onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })}
                     placeholder="例如：王大明"
-                    className="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-800"
+                    className="w-full px-3.5 py-2 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-800"
                   />
                 </div>
               )}
@@ -1361,7 +1361,19 @@ export default function App() {
                   value={authForm.email}
                   onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
                   placeholder="wang@example.com"
-                  className="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-800"
+                  className="w-full px-3.5 py-2 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-800"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-1">密碼 *</label>
+                <input
+                  type="password"
+                  required
+                  value={authForm.password}
+                  onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
+                  placeholder="至少 6 位數"
+                  className="w-full px-3.5 py-2 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-800"
                 />
               </div>
 
@@ -1523,7 +1535,7 @@ export default function App() {
                     required
                     value={repairForm.dueDate}
                     onChange={(e) => setRepairForm({ ...repairForm, dueDate: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-slate-800"
+                    className="w-full px-3 py-2 bg-white text-slate-900 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-800 [color-scheme:light]"
                   />
                 </div>
                 <div>
@@ -1531,7 +1543,7 @@ export default function App() {
                   <select
                     value={repairForm.overallStatus}
                     onChange={(e) => setRepairForm({ ...repairForm, overallStatus: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-slate-800"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white text-slate-900 focus:ring-2 focus:ring-slate-800"
                   >
                     {OVERALL_STATUSES.map((s) => (
                       <option key={s} value={s}>{s}</option>
@@ -1548,7 +1560,7 @@ export default function App() {
                   value={repairForm.description}
                   onChange={(e) => setRepairForm({ ...repairForm, description: e.target.value })}
                   placeholder="請詳細描述缺失位置與現象..."
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-slate-800"
+                  className="w-full px-3 py-2 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-800"
                 />
               </div>
 
@@ -1560,7 +1572,7 @@ export default function App() {
                     value={repairForm.initialStatusNote}
                     onChange={(e) => setRepairForm({ ...repairForm, initialStatusNote: e.target.value })}
                     placeholder="例如：已通知泥作師傅週三進場評估"
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-slate-800"
+                    className="w-full px-3 py-2 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-800"
                   />
                 </div>
               )}
