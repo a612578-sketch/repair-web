@@ -868,7 +868,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-800 font-sans pb-16">
+    <div
+      className="min-h-screen text-slate-800 font-sans pb-16 relative bg-cover bg-center bg-fixed bg-no-repeat"
+      style={{ backgroundImage: "url('/mama.jpg')" }}
+    >
+      {/* 半透明白色遮罩：數字 85 代表 85% 白霧（覺得太淡可改 75，覺得太深可改 90） */}
+      <div className="fixed inset-0 bg-white/85 pointer-events-none z-0" />
+
+      {/* 內容容器：確保所有文字與卡片都在背景遮罩上方 */}
+      <div className="relative z-10">
       {/* Toast 提示訊息 */}
       {toast && (
         <div
@@ -1624,6 +1632,7 @@ export default function App() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
