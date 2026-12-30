@@ -873,7 +873,7 @@ export default function App() {
       style={{ backgroundImage: "url('/mama.jpg')" }}
     >
       {/* 半透明白色遮罩：數字 85 代表 85% 白霧（覺得太淡可改 75，覺得太深可改 90） */}
-      <div className="fixed inset-0 bg-white/85 pointer-events-none z-0" />
+      <div className="fixed inset-0 bg-white/50 pointer-events-none z-0" />
 
       {/* 內容容器：確保所有文字與卡片都在背景遮罩上方 */}
       <div className="relative z-10">
