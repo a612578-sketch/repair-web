@@ -52,7 +52,7 @@ import {
 // Firebase 初始化設定
 // ==========================================
 const firebaseConfig = {
-  apiKey: "AIzaSyDoUbSfRx7RH01UP_xn42jXmje-myfjrzA",
+  apiKey: "AIzaSyDoUbSfRx7RHO1UP_xn42jXmje-myfjrzA",
   authDomain: "repair-system-2c1bd.firebaseapp.com",
   projectId: "repair-system-2c1bd",
   storageBucket: "repair-system-2c1bd.firebasestorage.app",
